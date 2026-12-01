@@ -25,10 +25,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup Bun (matches workspace bun.lock)
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Verify lockfile and install dependencies
+        run: |
+          test -f bun.lock
+          bun install --frozen-lockfile
 
       - name: Verify migration files exist in numerical order (0001-0004)
         run: |

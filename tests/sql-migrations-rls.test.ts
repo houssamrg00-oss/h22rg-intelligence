@@ -141,8 +141,12 @@ describe('Stage 03 — SQL Migrations & RLS Structural Verification', () => {
       'utf8',
     );
 
+    expect(fs.existsSync(path.resolve(process.cwd(), 'bun.lock'))).toBe(true);
     expect(workflow).toContain('pull_request:');
     expect(workflow).toContain('workflow_dispatch:');
+    expect(workflow).toContain('oven-sh/setup-bun@v2');
+    expect(workflow).toContain('bun install --frozen-lockfile');
+    expect(workflow).not.toContain('cache: "npm"');
     expect(workflow).toContain('npx supabase start');
     expect(workflow).toContain('npx supabase db reset --no-seed');
     expect(workflow).toContain('supabase/tests/live_rls_verification.sql');
