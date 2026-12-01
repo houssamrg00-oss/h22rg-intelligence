@@ -1,49 +1,32 @@
 import {createClient, SupabaseClient} from '@supabase/supabase-js';
+import {getPublicEnvConfig} from '@/src/config/env';
+import {Database} from '@/src/types/database';
 
-let cachedClient: SupabaseClient | null = null;
-
-function assertNotServiceRoleKey(key: string): void {
-  // Supabase JWT payloads for service_role keys decode with role === 'service_role'.
-  // Guard against accidental misconfiguration in client VITE_ variables.
-  const parts = key.split('.');
-  if (parts.length === 3) {
-    try {
-      const payloadJson = atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'));
-      const payload = JSON.parse(payloadJson) as {role?: string};
-      if (payload.role === 'service_role') {
-        throw new Error('SECURITY ERROR: service_role key must never be exposed in VITE_SUPABASE_ANON_KEY.');
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith('SECURITY ERROR:')) {
-        throw err;
-      }
-    }
-  }
-}
+let cachedClient: SupabaseClient<Database> | null = null;
+let cachedConfigKey = '';
 
 export function getPublicSupabaseConfig(): {url: string; anonKey: string} | null {
-  const url = import.meta.env.VITE_SUPABASE_URL?.trim();
-  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
-
-  if (!url || !anonKey || url.includes('YOUR_PROJECT_REF') || anonKey.includes('YOUR_SUPABASE')) {
-    return null;
-  }
-
-  assertNotServiceRoleKey(anonKey);
-  return {url, anonKey};
-}
-
-export function getSupabaseBrowserClient(): SupabaseClient | null {
-  if (cachedClient) {
-    return cachedClient;
-  }
-
-  const config = getPublicSupabaseConfig();
+  const config = getPublicEnvConfig();
   if (!config) {
     return null;
   }
+  return {url: config.supabaseUrl, anonKey: config.supabaseAnonKey};
+}
 
-  cachedClient = createClient(config.url, config.anonKey, {
+export function getSupabaseBrowserClient(): SupabaseClient<Database> | null {
+  const config = getPublicSupabaseConfig();
+  if (!config) {
+    cachedClient = null;
+    cachedConfigKey = '';
+    return null;
+  }
+
+  const configKey = `${config.url}::${config.anonKey}`;
+  if (cachedClient && cachedConfigKey === configKey) {
+    return cachedClient;
+  }
+
+  cachedClient = createClient<Database>(config.url, config.anonKey, {
     auth: {
       flowType: 'pkce',
       autoRefreshToken: true,
@@ -51,6 +34,22 @@ export function getSupabaseBrowserClient(): SupabaseClient | null {
       detectSessionInUrl: true,
     },
   });
+  cachedConfigKey = configKey;
 
   return cachedClient;
+}
+
+export function requireSupabaseBrowserClient(): SupabaseClient<Database> {
+  const client = getSupabaseBrowserClient();
+  if (!client) {
+    throw new Error(
+      'Supabase client is not configured. Provide VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.',
+    );
+  }
+  return client;
+}
+
+export function resetSupabaseBrowserClientForTests(): void {
+  cachedClient = null;
+  cachedConfigKey = '';
 }

@@ -1,6 +1,8 @@
-import {createClient} from '@supabase/supabase-js';
+import {createClient, SupabaseClient} from '@supabase/supabase-js';
 import {SlidingWindowRateLimiter, isMfaSatisfied} from '../../../src/security/authPolicy';
-import {AppRole} from '../../../src/security/rbac';
+import {AppRole, Permission, hasPermission} from '../../../src/security/rbac';
+import {Database} from '../../../src/types/database';
+import {SupportedLanguage} from '../../../src/types/editorial';
 
 export interface CloudflareRateLimitBinding {
   limit: (options: {key: string}) => Promise<{success: boolean}>;
@@ -25,6 +27,10 @@ export interface VerifiedCaller {
   email: string | undefined;
   role: AppRole | null;
   aal: string | null;
+  displayName?: string;
+  preferredLanguage?: SupportedLanguage;
+  mfaEnforced?: boolean;
+  isActive?: boolean;
 }
 
 /**
@@ -151,6 +157,12 @@ export function parseAndValidateSupabaseJwtClaims(
   }
 }
 
+export function createWorkerServiceClient(env: WorkerEnv): SupabaseClient<Database> {
+  return createClient<Database>(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+    auth: {autoRefreshToken: false, persistSession: false},
+  });
+}
+
 export async function verifySupabaseBearerToken(
   authHeader: string | null,
   env: WorkerEnv,
@@ -168,9 +180,7 @@ export async function verifySupabaseBearerToken(
     return null;
   }
 
-  const adminClient = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
-    auth: {autoRefreshToken: false, persistSession: false},
-  });
+  const adminClient = createWorkerServiceClient(env);
 
   // Supabase Auth server validates the cryptographic JWT signature & session revocation
   const {data: userData, error: userErr} = await adminClient.auth.getUser(token);
@@ -183,17 +193,14 @@ export async function verifySupabaseBearerToken(
     return null;
   }
 
-  const {data: roleRow} = await adminClient
-    .from('user_roles')
-    .select('role')
-    .eq('user_id', userData.user.id)
-    .maybeSingle();
-
-  const {data: profileRow} = await adminClient
-    .from('profiles')
-    .select('is_active')
-    .eq('id', userData.user.id)
-    .maybeSingle();
+  const [{data: roleRow}, {data: profileRow}] = await Promise.all([
+    adminClient.from('user_roles').select('role').eq('user_id', userData.user.id).maybeSingle(),
+    adminClient
+      .from('profiles')
+      .select('display_name, preferred_language, mfa_enforced, is_active')
+      .eq('id', userData.user.id)
+      .maybeSingle(),
+  ]);
 
   if (!profileRow || profileRow.is_active === false) {
     return null;
@@ -204,6 +211,10 @@ export async function verifySupabaseBearerToken(
     email: userData.user.email,
     role: (roleRow?.role as AppRole | undefined) ?? null,
     aal: claims.aal,
+    displayName: profileRow.display_name,
+    preferredLanguage: profileRow.preferred_language,
+    mfaEnforced: profileRow.mfa_enforced,
+    isActive: profileRow.is_active,
   };
 }
 
@@ -216,6 +227,23 @@ export function authorizeWorkerCaller(
     return {authorized: false, status: 401, message: 'Authentication required.'};
   }
   if (!caller.role || !allowedRoles.includes(caller.role)) {
+    return {authorized: false, status: 403, message: 'Insufficient role permissions.'};
+  }
+  if (requireMfa && !isMfaSatisfied(caller.role, caller.aal)) {
+    return {authorized: false, status: 403, message: 'Multi-factor authentication required.'};
+  }
+  return {authorized: true};
+}
+
+export function authorizeWorkerPermission(
+  caller: VerifiedCaller | null,
+  permission: Permission,
+  requireMfa = true,
+): {authorized: true} | {authorized: false; status: 401 | 403; message: string} {
+  if (!caller) {
+    return {authorized: false, status: 401, message: 'Authentication required.'};
+  }
+  if (!caller.role || !hasPermission(caller.role, permission)) {
     return {authorized: false, status: 403, message: 'Insufficient role permissions.'};
   }
   if (requireMfa && !isMfaSatisfied(caller.role, caller.aal)) {

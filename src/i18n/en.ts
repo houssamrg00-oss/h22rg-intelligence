@@ -90,6 +90,73 @@ export const enDictionary = {
     search: 'Search Knowledge Base',
     author: 'Author Profile',
     article: 'Article Reader',
+    staffPortal: 'Staff Portal',
+  },
+  auth: {
+    kicker: 'Editorial & Governance Access',
+    loginTitle: 'Staff Sign In',
+    loginSubtitle:
+      'Access is restricted to invited editorial, review, and governance personnel. Public account registration is disabled.',
+    emailLabel: 'Work Email',
+    passwordLabel: 'Password',
+    signInAction: 'Sign In',
+    signingIn: 'Verifying credentials...',
+    signOutAction: 'Sign Out',
+    forgotPasswordLink: 'Forgot password?',
+    backToLogin: 'Back to Sign In',
+    forgotTitle: 'Reset Staff Password',
+    forgotSubtitle:
+      'Enter your registered editorial email address. If an active account exists, a password recovery link will be sent.',
+    sendResetAction: 'Send Recovery Link',
+    sendingReset: 'Sending recovery link...',
+    resetSentNotice:
+      'If an active staff account matches that email, a password reset link has been dispatched.',
+    resetTitle: 'Choose a New Password',
+    resetSubtitle:
+      'Passwords require at least 12 characters with uppercase, lowercase, numeric, and symbol characters.',
+    newPasswordLabel: 'New Password',
+    confirmPasswordLabel: 'Confirm Password',
+    updatePasswordAction: 'Update Password',
+    updatingPassword: 'Updating password...',
+    passwordUpdatedNotice: 'Your password has been updated. You may now proceed.',
+    verifyEmailTitle: 'Email Verification Required',
+    verifyEmailSubtitle:
+      'Staff access requires a confirmed email address before permissions or MFA challenges can be granted.',
+    resendVerificationAction: 'Resend Verification Email',
+    verificationSentNotice: 'If eligible, a fresh verification email has been sent.',
+    mfaTitle: 'Multi-Factor Verification',
+    mfaSubtitle:
+      'Owner, Administrator, and Editor roles require authenticator-app (TOTP) verification (AAL2).',
+    mfaEnrollAction: 'Set Up Authenticator App',
+    mfaSecretLabel: 'Manual Setup Key',
+    mfaCodeLabel: '6-Digit Authenticator Code',
+    mfaVerifyAction: 'Verify Code',
+    mfaVerifying: 'Verifying code...',
+    unconfiguredTitle: 'Authentication Backend Not Connected',
+    unconfiguredBody:
+      'Set public VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables in a separate test or staging environment to enable sign-in.',
+    unauthorizedTitle: 'Access Restricted',
+    unauthorizedBody:
+      'Your account does not hold the required verified role or active status for this area.',
+    inactiveAccountBody: 'This staff account is currently deactivated. Contact an Owner or Administrator.',
+    noRoleBody: 'Your profile has no assigned editorial role yet. Contact the Platform Owner or Administrator.',
+  },
+  studio: {
+    title: 'Editorial & Governance Studio',
+    subtitle: 'Role-verified workspace backed by Supabase RLS and Cloudflare Worker authorization.',
+    overviewTab: 'Session & Permissions',
+    editorialTab: 'Editorial Queue',
+    usersTab: 'Staff & Roles',
+    ownerTab: 'Owner Settings & Audit',
+    roleLabel: 'Assigned Role',
+    aalLabel: 'Session Assurance',
+    backendLabel: 'Enforcement Mode',
+    refreshAction: 'Refresh Session',
+    bootstrapNoticeTitle: 'Initial Owner Bootstrap Status',
+    bootstrapPendingBody:
+      'No Owner role has been initialized yet. Use the server-side CLI (`scripts/bootstrap-owner.mjs`) or service_role RPC `bootstrap_initial_owner(target_user_id)` with the Owner user UUID.',
+    bootstrapReadyBody: 'Initial Owner governance is locked and active.',
+    noItemsBody: 'No records are visible for your current role or environment connection.',
   },
 } as const;
 
@@ -165,5 +232,63 @@ export type TranslationDictionary = {
     search: string;
     author: string;
     article: string;
+    staffPortal: string;
+  };
+  auth: {
+    kicker: string;
+    loginTitle: string;
+    loginSubtitle: string;
+    emailLabel: string;
+    passwordLabel: string;
+    signInAction: string;
+    signingIn: string;
+    signOutAction: string;
+    forgotPasswordLink: string;
+    backToLogin: string;
+    forgotTitle: string;
+    forgotSubtitle: string;
+    sendResetAction: string;
+    sendingReset: string;
+    resetSentNotice: string;
+    resetTitle: string;
+    resetSubtitle: string;
+    newPasswordLabel: string;
+    confirmPasswordLabel: string;
+    updatePasswordAction: string;
+    updatingPassword: string;
+    passwordUpdatedNotice: string;
+    verifyEmailTitle: string;
+    verifyEmailSubtitle: string;
+    resendVerificationAction: string;
+    verificationSentNotice: string;
+    mfaTitle: string;
+    mfaSubtitle: string;
+    mfaEnrollAction: string;
+    mfaSecretLabel: string;
+    mfaCodeLabel: string;
+    mfaVerifyAction: string;
+    mfaVerifying: string;
+    unconfiguredTitle: string;
+    unconfiguredBody: string;
+    unauthorizedTitle: string;
+    unauthorizedBody: string;
+    inactiveAccountBody: string;
+    noRoleBody: string;
+  };
+  studio: {
+    title: string;
+    subtitle: string;
+    overviewTab: string;
+    editorialTab: string;
+    usersTab: string;
+    ownerTab: string;
+    roleLabel: string;
+    aalLabel: string;
+    backendLabel: string;
+    refreshAction: string;
+    bootstrapNoticeTitle: string;
+    bootstrapPendingBody: string;
+    bootstrapReadyBody: string;
+    noItemsBody: string;
   };
 };

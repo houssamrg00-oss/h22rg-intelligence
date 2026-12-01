@@ -96,5 +96,74 @@ export const frDictionary: TranslationDictionary = {
     search: 'Rechercher dans la Base',
     author: 'Profil d’Auteur',
     article: 'Lecture d’Article',
+    staffPortal: 'Portail Éditorial',
+  },
+  auth: {
+    kicker: 'Accès Éditorial & Gouvernance',
+    loginTitle: 'Connexion Équipe',
+    loginSubtitle:
+      'L’accès est réservé au personnel éditorial, aux réviseurs et à la gouvernance. L’inscription publique est désactivée.',
+    emailLabel: 'E-mail professionnel',
+    passwordLabel: 'Mot de passe',
+    signInAction: 'Se connecter',
+    signingIn: 'Vérification des identifiants...',
+    signOutAction: 'Se déconnecter',
+    forgotPasswordLink: 'Mot de passe oublié ?',
+    backToLogin: 'Retour à la connexion',
+    forgotTitle: 'Réinitialiser le mot de passe',
+    forgotSubtitle:
+      'Saisissez votre adresse e-mail éditoriale. Si un compte actif existe, un lien de récupération sera envoyé.',
+    sendResetAction: 'Envoyer le lien',
+    sendingReset: 'Envoi en cours...',
+    resetSentNotice:
+      'Si un compte actif correspond à cette adresse, un lien de réinitialisation a été envoyé.',
+    resetTitle: 'Choisir un nouveau mot de passe',
+    resetSubtitle:
+      'Le mot de passe exige au moins 12 caractères avec majuscule, minuscule, chiffre et symbole.',
+    newPasswordLabel: 'Nouveau mot de passe',
+    confirmPasswordLabel: 'Confirmer le mot de passe',
+    updatePasswordAction: 'Mettre à jour',
+    updatingPassword: 'Mise à jour...',
+    passwordUpdatedNotice: 'Votre mot de passe a été mis à jour.',
+    verifyEmailTitle: 'Vérification d’e-mail requise',
+    verifyEmailSubtitle:
+      'L’accès nécessite une adresse e-mail confirmée avant toute attribution de rôle ou vérification MFA.',
+    resendVerificationAction: 'Renvoyer l’e-mail de vérification',
+    verificationSentNotice: 'Si éligible, un nouvel e-mail de vérification a été envoyé.',
+    mfaTitle: 'Vérification Multi-Facteurs',
+    mfaSubtitle:
+      'Les rôles Propriétaire, Administrateur et Éditeur exigent une vérification TOTP (AAL2).',
+    mfaEnrollAction: 'Configurer l’application d’authentification',
+    mfaSecretLabel: 'Clé manuelle',
+    mfaCodeLabel: 'Code à 6 chiffres',
+    mfaVerifyAction: 'Vérifier le code',
+    mfaVerifying: 'Vérification...',
+    unconfiguredTitle: 'Backend d’authentification non connecté',
+    unconfiguredBody:
+      'Configurez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY dans un environnement de test ou de préproduction pour activer la connexion.',
+    unauthorizedTitle: 'Accès Restreint',
+    unauthorizedBody:
+      'Votre compte ne dispose pas du rôle vérifié ou du statut actif requis pour cet espace.',
+    inactiveAccountBody:
+      'Ce compte est actuellement désactivé. Contactez un Propriétaire ou Administrateur.',
+    noRoleBody:
+      'Aucun rôle éditorial n’est encore attribué à ce profil. Contactez le Propriétaire ou Administrateur.',
+  },
+  studio: {
+    title: 'Studio Éditorial & Gouvernance',
+    subtitle: 'Espace vérifié par rôle, protégé par Supabase RLS et Cloudflare Worker.',
+    overviewTab: 'Session & Permissions',
+    editorialTab: 'File Éditoriale',
+    usersTab: 'Équipe & Rôles',
+    ownerTab: 'Paramètres Propriétaire & Audit',
+    roleLabel: 'Rôle attribué',
+    aalLabel: 'Niveau d’assurance',
+    backendLabel: 'Mode de contrôle',
+    refreshAction: 'Actualiser la session',
+    bootstrapNoticeTitle: 'Statut d’initialisation Propriétaire',
+    bootstrapPendingBody:
+      'Aucun rôle Propriétaire n’est encore initialisé. Utilisez le script serveur `scripts/bootstrap-owner.mjs` avec la clé service_role.',
+    bootstrapReadyBody: 'La gouvernance Propriétaire initiale est verrouillée et active.',
+    noItemsBody: 'Aucun enregistrement visible pour votre rôle ou environnement actuel.',
   },
 };

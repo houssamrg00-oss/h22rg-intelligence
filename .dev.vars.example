@@ -1,0 +1,9 @@
+# ==============================================================================
+# H22RG Intelligence — Cloudflare Worker Local Secrets Template (Staging/Local)
+# Copy to `.dev.vars` (gitignored) on your local workstation for `wrangler dev`.
+# NEVER commit `.dev.vars` or put secrets in `wrangler.toml` or `VITE_*` vars.
+# For deployed Staging Workers, set these via `wrangler secret put <NAME>`.
+# ==============================================================================
+
+SUPABASE_URL="https://YOUR_STAGING_PROJECT_REF.supabase.co"
+SUPABASE_SERVICE_ROLE_KEY="YOUR_STAGING_SUPABASE_SERVICE_ROLE_KEY"

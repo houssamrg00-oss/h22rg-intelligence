@@ -64,6 +64,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to={localizePath('studio')}
+                  className="inline-block py-0.5 text-xs font-medium text-[var(--accent-teal)] transition-colors hover:underline"
+                >
+                  {t.routes.staffPortal}
+                </Link>
+              </li>
             </ul>
           </div>
 
