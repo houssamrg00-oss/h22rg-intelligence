@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   H22RG Intelligence — Editorial Design Tokens
+   Palette: Crisp White canvas, Soft Gray secondary surfaces, Deep Navy ink &
+   structure, Teal primary accents. WCAG AA contrast enforced in light & dark.
+   ============================================================================ */
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f4f6f9;
+  --bg-surface-subtle: #eef2f6;
+  --border-hairline: #dce3ec;
+  --border-strong: #b9c5d4;
+
+  --text-primary: #0b1f3a;
+  --text-secondary: #324663;
+  --text-muted: #52657f;
+
+  --accent-teal: #0d7377;
+  --accent-teal-hover: #09585c;
+  --accent-teal-soft: #e6f4f4;
+  --accent-navy: #0b1f3a;
+
+  --status-danger: #991b1b;
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #fecaca;
+
+  --font-display: 'Fraunces', Georgia, 'IBM Plex Sans Arabic', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'IBM Plex Sans Arabic', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #081322;
+  --bg-surface: #0e1d33;
+  --bg-surface-subtle: #142742;
+  --border-hairline: #1f3656;
+  --border-strong: #314e75;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-teal: #2dd4bf;
+  --accent-teal-hover: #5eead4;
+  --accent-teal-soft: #10353a;
+  --accent-navy: #e2e8f0;
+
+  --status-danger: #fca5a5;
+  --status-danger-bg: #2a1215;
+  --status-danger-border: #7f1d1d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  html[dir='rtl'] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir='rtl'] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-measure {
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,28 @@
+# ==============================================================================
+# H22RG Intelligence — Cloudflare Worker Configuration (Stage 03 Security & Staging)
+# Non-production staging configuration only. Do NOT place secrets in this file.
+# Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY via `wrangler secret put` (or .dev.vars locally).
+# ==============================================================================
+
+name = "h22rg-intelligence-security-staging"
+main = "workers/src/index.ts"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+# Cloudflare Workers Native Distributed Rate Limiting Binding
+# Supported `period` values in Cloudflare Workers API: 10 or 60 seconds.
+[[ratelimits]]
+name = "LOGIN_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 5
+period = 60
+
+[vars]
+ALLOWED_ORIGINS = "http://127.0.0.1:8787,http://localhost:8787,http://localhost:3000"
+ENVIRONMENT = "staging"

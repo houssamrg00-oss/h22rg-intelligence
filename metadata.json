@@ -1,0 +1,6 @@
+{
+  "name": "H22RG Intelligence",
+  "description": "Free Knowledge. Real Opportunities. Independent Intelligence. Multilingual global educational, editorial and intelligence platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
